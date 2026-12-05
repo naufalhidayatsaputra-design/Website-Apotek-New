@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+/*
+ * Design tokens.
+ * Warna aksen hijau-teal yang tenang (konteks kesehatan) dengan netral
+ * slate. Belum ada identitas merek dari pemilik, jadi tidak dikunci ke logo
+ * tertentu; cukup ubah token --color-brand-* di bawah untuk mengganti aksen.
+ */
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+
+    --color-brand-50: #f0fdfa;
+    --color-brand-100: #ccfbf1;
+    --color-brand-200: #99f6e4;
+    --color-brand-600: #0f766e;
+    --color-brand-700: #115e59;
+    --color-brand-800: #134e4a;
+
+    --color-ink: #0f172a;
+    --color-ink-soft: #475569;
+    --color-line: #e2e8f0;
+    --color-surface: #f8fafc;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-ink antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Tombol */
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .btn-secondary {
+        @apply border-line bg-white text-ink hover:bg-surface;
+    }
+
+    .btn-danger {
+        @apply border-red-700 bg-red-700 text-white hover:bg-red-800;
+    }
+
+    .btn-link-danger {
+        @apply text-sm font-semibold text-red-700 underline underline-offset-2 hover:text-red-800;
+    }
+
+    /* Form */
+    .field-label {
+        @apply mb-1 block text-sm font-medium text-ink;
+    }
+
+    .field-hint {
+        @apply mt-1 text-xs text-ink-soft;
+    }
+
+    .field-error {
+        @apply mt-1 text-sm font-medium text-red-700;
+    }
+
+    .input {
+        @apply block min-h-11 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-base text-ink placeholder:text-slate-500 sm:text-sm;
+    }
+
+    .input[aria-invalid="true"] {
+        @apply border-red-700;
+    }
+
+    /* Lencana status: selalu disertai teks, bukan hanya warna */
+    .badge {
+        @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+    }
+
+    .badge-neutral {
+        @apply border-line bg-surface text-ink-soft;
+    }
+
+    .badge-danger {
+        @apply border-red-200 bg-red-50 text-red-800;
+    }
+
+    .badge-ok {
+        @apply border-brand-200 bg-brand-50 text-brand-800;
+    }
+
+    /* Tautan navigasi */
+    .nav-link {
+        @apply rounded-md px-3 py-2 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink;
+    }
+
+    .nav-link[aria-current="page"] {
+        @apply bg-brand-50 text-brand-800;
+    }
+}
